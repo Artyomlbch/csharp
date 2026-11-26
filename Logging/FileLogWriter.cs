@@ -13,6 +13,13 @@ public class FileLogWriter : ILogWriter
 
     public void Write(string message)
     {
-        File.AppendAllText(_path, message + Environment.NewLine);
+        try
+        {
+            File.AppendAllText(_path, message + Environment.NewLine);
+        }
+        catch (IOException exception)
+        {
+            Console.WriteLine($"Ошибка при записи в лог файл: {exception.Message}");
+        }
     }
 }

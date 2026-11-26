@@ -8,9 +8,9 @@ namespace AircraftIndustry.Storage;
 public static class FleetFactory
 {
     // создаёт ангар, заполненный демонстрационным парком техники
-    public static Hangar CreateDemoHangar()
+    public static Hangar CreateDemoHangar(HangarConfig config)
     {
-        Hangar hangar = new("Северный", "Челябинск", 12);
+        Hangar hangar = new(config.Name, config.Location, config.Capacity);
 
         foreach (Aircraft aircraft in CreateDemoFleet())
         {

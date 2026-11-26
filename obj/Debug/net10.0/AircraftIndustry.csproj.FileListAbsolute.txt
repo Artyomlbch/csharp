@@ -13,3 +13,4 @@ C:\Users\Artyomlbch\Desktop\ccsharp\obj\Debug\net10.0\refint\AircraftIndustry.dl
 C:\Users\Artyomlbch\Desktop\ccsharp\obj\Debug\net10.0\AircraftIndustry.pdb
 C:\Users\Artyomlbch\Desktop\ccsharp\obj\Debug\net10.0\AircraftIndustry.genruntimeconfig.cache
 C:\Users\Artyomlbch\Desktop\ccsharp\obj\Debug\net10.0\ref\AircraftIndustry.dll
+C:\Users\Artyomlbch\Desktop\ccsharp\bin\Debug\net10.0\hangar.json
