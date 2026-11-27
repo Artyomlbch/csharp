@@ -360,12 +360,7 @@ public class ConsoleMenu
         }
 
         // сортируем копию, чтобы не менять порядок аппаратов в ангаре
-        FleetCollection<Aircraft> fleet = new();
-
-        foreach (Aircraft aircraft in _hangar.Fleet)
-        {
-            fleet.Add(aircraft);
-        }
+        FleetCollection<Aircraft> fleet = [.. _hangar.Fleet];
 
         BackgroundLogger backgroundLogger = new(_logger);
         await fleet.SortAsync(comparison, backgroundLogger.Enqueue);
