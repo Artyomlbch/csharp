@@ -24,7 +24,7 @@ public class ConsoleMenu
     }
 
     // запускает главный цикл работы приложения
-    public void Run()
+    public async Task RunAsync()
     {
         bool exitRequested = false;
 
@@ -63,7 +63,7 @@ public class ConsoleMenu
                     ShowGenericsDemo();
                     break;
                 case "9":
-                    ShowSorting();
+                    await ShowSortingAsync();
                     break;
                 case "0":
                     exitRequested = true;
@@ -331,7 +331,7 @@ public class ConsoleMenu
     }
 
     // сортировка и сравнение аппаратов по условию, которое выбирает пользователь
-    private void ShowSorting()
+    private async Task ShowSortingAsync()
     {
         Console.WriteLine("Условие сортировки:");
         Console.WriteLine("1. Дальность полёта");
@@ -367,7 +367,9 @@ public class ConsoleMenu
             fleet.Add(aircraft);
         }
 
-        fleet.Sort(comparison);
+        BackgroundLogger backgroundLogger = new(_logger);
+        await fleet.SortAsync(comparison, backgroundLogger.Enqueue);
+        backgroundLogger.Complete();
 
         // Action<Aircraft>: действие, которое выполняется для каждого аппарата
         fleet.ForEach(PrintAircraftShort);

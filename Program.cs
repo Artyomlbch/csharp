@@ -11,7 +11,7 @@ public class Program
 {
     private const string ConfigPath = "hangar.json";
 
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         CultureInfo.CurrentCulture = new CultureInfo("ru-RU");
@@ -40,7 +40,7 @@ public class Program
         logger.Log("Загружено аппаратов в ангар", hangar.OccupiedPlaces);
 
         ConsoleMenu menu = new(hangar, logger);
-        menu.Run();
+        await menu.RunAsync();
 
         logger.Log("Программа завершена");
     }

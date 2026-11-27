@@ -68,8 +68,10 @@ public class FleetCollection<T> : IEnumerable<T>, IReadOnlyFleet<T> where T : Ai
     }
 
     // сортирует коллекцию пузырьком по условию, которое передаётся извне делегатом
-    public void Sort(AircraftComparison<T> comparison)
+    public void Sort(AircraftComparison<T> comparison, Action<string>? report = null)
     {
+        report?.Invoke($"Сортировка запущена в потоке {Environment.CurrentManagedThreadId}, элементов: {_count}");
+
         for (int i = 0; i < _count - 1; i++)
         {
             for (int j = 0; j < _count - 1 - i; j++)
@@ -82,7 +84,16 @@ public class FleetCollection<T> : IEnumerable<T>, IReadOnlyFleet<T> where T : Ai
                     _items[j + 1] = temp;
                 }
             }
+
+            report?.Invoke($"Проход {i + 1} из {_count - 1} завершён");
         }
+
+        report?.Invoke($"Сортировка завершена, обработано элементов: {_count}");
+    }
+
+    public Task SortAsync(AircraftComparison<T> comparison, Action<string> report)
+    {
+        return Task.Run(() => Sort(comparison, report));
     }
 
     // возвращает аппарат с наибольшим значением признака,

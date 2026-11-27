@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AircraftIndustry")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c2d99b28f0d4c3838eb1ab0852d95fe3c7b8663")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0efbf6b270d06283e6cce07574741a31c27da068")]
 [assembly: System.Reflection.AssemblyProductAttribute("AircraftIndustry")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AircraftIndustry")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
